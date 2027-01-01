@@ -1,0 +1,53 @@
+Lab 13 Report: 
+Titanic Survival Prediction
+
+1- Dataset:
+Kaggle Titanic, file train.csv: https://www.kaggle.com/c/titanic/data
+it has 891 rows and 12 columns
+
+3. Target and features:
+Target: Survived (0 = didn't survived, 1 = survived)
+Features:class, Sex, Age, SibSp, Parch, Fare, Embarked
+PassengerId, Name and Ticket are not added, also Cabin is not added, because its so many values are missing 
+
+4. Data analysis (EDA)
+342 passengers survied and  549 didn't survived
+survival rate of women is higher than Men (women 74%) and (men19%)
+ In first class  survival rate is (63%)  in sencond class(47%) and in third class (24%)so small meanings matters 
+
+ 5. Preprocessing:
+
+In numbers column  i filled the missing values with median then scale it
+In text column we filled the missing value with mode then i did One hot Encoding
+I put all these in one pipeline that learns from training data if i did it before splitting then test data will know that and there will be possibilty of data leakage
+
+6. Train-test split:
+I did 80% training (712) and  20% testing (179), random_state=42, stratify=y (and intersting part is both had almost same survival rate).
+
+
+7- Reults of 4 trained models:
+
+Model	               Setting	                    Accuracy
+Logistic Regression	  max_iter=1000	                80.45%
+Decision Tree	     random_state=42	           81.56%
+Random Forest	     random_state=42            	81.56%
+SVM	default	                                        81.56%
+
+
+8- Comparison:
+I chose decsion tree , Because all 3 (Decision Tree , Random Forest	and SVM) were same in test accuracy ( 0.815642)  so, the test set of  decsion tree was small (179 passengers) and it was easy to explain.
+
+
+9. Error analysis:
+ Estimate of (97 who didn't survived and 49 survived) was correct
+13 wre those who didn't survied but model said they do
+And meanwhile 20 wre those who survived an dmodel said they didnot
+it means model mistakes  more in the case of  survived 
+
+10. Application:
+flask load model.pkl at the start of the app user fills the form , app checks the input and give it to the pipeline then it shows [survived]and [didn't survived] on screen
+
+11. Limitations:
+Data is old and historical
+value can b change on ssnd split
+its a estimated value not confimed by anyone
