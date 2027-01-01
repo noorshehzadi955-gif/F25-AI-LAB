@@ -1,0 +1,34 @@
+TASK:
+Create a single-page Flask web app in one file: app.py
+
+MODEL:
+Type: scikit-learn LinearRegression (regression)
+File: model.pkl 
+load joblib once before starting app
+Do not retrain mthe model
+
+INPUTS/OUTPUT:
+Inputs are 3 in same sequence: TV, Radio, Newspaper (numbers)
+Output: Sales
+Give the inputs to the model as a pandas DataFrame
+  with the same column names
+
+PAGE:
+seprate input feild for every input
+One predict button
+prediction should be clearl
+Say that it is a model estimate, not exact value
+Keep the entered values after clicking Predict
+
+VALIDATION;
+Show a helpful error for these values:
+  empty, text, negative, NaN, infinity
+The app must not crash on wrong input
+
+CODE:
+Put the HTML inside app.py using render_template_string
+Keep the code simple
+
+
+ RUN
+python app.py
